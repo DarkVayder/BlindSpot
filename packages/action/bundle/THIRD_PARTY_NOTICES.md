@@ -2,7 +2,7 @@
 
 This package bundles the following software into `packages/action/bundle/index.mjs`.
 
-## commander 15.0.0 (MIT)
+## commander 15.1.0 (MIT)
 
 ```
 (The MIT License)

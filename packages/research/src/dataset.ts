@@ -40,13 +40,13 @@ export const Dataset = z
     repositories: z.array(DatasetRepository).min(1),
   })
   .refine((d) => new Set(d.repositories.map((r) => r.id)).size === d.repositories.length, {
-    message: "repository ids must be unique",
+    error: "repository ids must be unique",
     path: ["repositories"],
   })
   .refine(
     (d) => Date.parse(d.snapshotDates.T2) - Date.parse(d.snapshotDates.T1) >= d.windowDays * 86_400_000,
     {
-      message: "T2 must be at least windowDays after T1 so the outcome windows do not overlap",
+      error: "T2 must be at least windowDays after T1 so the outcome windows do not overlap",
       path: ["snapshotDates"],
     },
   );

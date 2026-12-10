@@ -39,11 +39,11 @@ export const HistoryEvidence = z
     inactiveAuthorHistoricalChurn: count,
   })
   .refine((h) => h.inactiveAuthorHistoricalChurn <= h.historicalChurn, {
-    message: "inactiveAuthorHistoricalChurn cannot exceed historicalChurn",
+    error: "inactiveAuthorHistoricalChurn cannot exceed historicalChurn",
     path: ["inactiveAuthorHistoricalChurn"],
   })
   .refine((h) => Date.parse(h.firstCommitAt) <= Date.parse(h.lastCommitAt), {
-    message: "firstCommitAt must not be after lastCommitAt",
+    error: "firstCommitAt must not be after lastCommitAt",
     path: ["firstCommitAt"],
   });
 export type HistoryEvidence = z.infer<typeof HistoryEvidence>;

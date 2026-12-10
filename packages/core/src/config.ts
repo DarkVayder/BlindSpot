@@ -61,7 +61,7 @@ export const Weights = z
     provenance: weight.default(0.05),
   })
   .refine((w) => w.changePressure + w.knowledge + w.complexity + w.review > 0, {
-    message: "At least one of changePressure, knowledge, complexity or review must have a weight above 0",
+    error: "At least one of changePressure, knowledge, complexity or review must have a weight above 0",
   });
 export type Weights = z.infer<typeof Weights>;
 
@@ -82,7 +82,7 @@ export const BlindspotConfig = z.strictObject({
       inactiveAuthorDays: days.default(180),
     })
     .refine((w) => w.recentDays <= w.analysisDays, {
-      message: "recentDays must not exceed analysisDays",
+      error: "recentDays must not exceed analysisDays",
       path: ["recentDays"],
     })
     .default(() => ({ analysisDays: 365, recentDays: 90, inactiveAuthorDays: 180 })),
