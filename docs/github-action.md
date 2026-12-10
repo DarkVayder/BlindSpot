@@ -22,14 +22,14 @@ jobs:
   blindspot:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: blindspot
         uses: DarkVayder/BlindSpot@v0.1.0
         with:
           fail-on: new-elevated
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: blindspot-report

@@ -1,6 +1,8 @@
-# Blindspot
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DarkVayder/BlindSpot/dev/brand/logo.svg" alt="Blindspot" width="300">
+</p>
 
-**Know the code.**
+<p align="center"><strong>Know the code.</strong></p>
 
 Blindspot maps every file in a git repository by the things that make code hard to
 understand and change:

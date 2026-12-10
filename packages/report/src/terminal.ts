@@ -14,12 +14,13 @@ export interface TerminalOptions {
   limit?: number;
 }
 
-const ANSI: Record<RiskBand | "bold" | "dim" | "warn", string> = {
+const ANSI: Record<RiskBand | "brand" | "bold" | "dim" | "warn", string> = {
   high: "31",
   elevated: "33",
   moderate: "36",
   low: "32",
   insufficient_evidence: "90",
+  brand: "1;38;5;99",
   bold: "1",
   dim: "2",
   warn: "33",
@@ -38,7 +39,7 @@ export function renderTerminal(result: AnalysisResult, options: TerminalOptions)
 
   const head = result.repository.headCommit?.slice(0, 12) ?? "no commits";
   const asOf = result.asOf ? result.asOf.slice(0, 10) : "n/a";
-  line(`${paint("bold", "Blindspot")} · ${result.modelVersion} · commit ${head} · as of ${asOf}`);
+  line(`${paint("brand", "Blindspot")} · ${result.modelVersion} · commit ${head} · as of ${asOf}`);
 
   const c = result.coverage;
   const reasons = Object.entries(c.excludedByReason)

@@ -2,7 +2,7 @@
 // because GitHub runs an action straight from the repository with no install step.
 // Everything is bundled, including the TypeScript compiler the complexity analyzer uses.
 // CI rebuilds it and fails if the committed file differs, so it always matches the source.
-import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
@@ -41,6 +41,10 @@ const result = await build({
   metafile: true,
   logLevel: "warning",
 });
+
+// esbuild marks output that starts with #! as executable on Linux and not on Windows, so the
+// mode is fixed here; CI compares it with the committed file, mode included.
+chmodSync(path.join(outDir, "index.mjs"), 0o644);
 
 writeFileSync(
   path.join(outDir, "THIRD_PARTY_NOTICES.md"),

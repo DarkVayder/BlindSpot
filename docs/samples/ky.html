@@ -3,19 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; style-src &#39;sha256-AEoVDOD+GgOhcGhP8y8yzRFfAVDpP+y3stXGgKCVXHc=&#39;; script-src &#39;sha256-9H+s4QIjoEesQUTy6NbI8rnArk1J5w10lmTJp6piEVA=&#39;; img-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; style-src &#39;sha256-mSNvyZsxKOUYcJpBopJ3wrQl10Utcp6WVn8HP3Yi3Js=&#39;; script-src &#39;sha256-9H+s4QIjoEesQUTy6NbI8rnArk1J5w10lmTJp6piEVA=&#39;; img-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
 <meta name="referrer" content="no-referrer">
 <title>Blindspot report</title>
 <style>
-:root{color-scheme:light dark;--bg:#ffffff;--surface:#f6f7f9;--text:#1a1c1e;--muted:#4e5560;--border:#d3d7dd;--focus:#0b57d0;--high-bg:#fde2e1;--high-fg:#8a1c13;--elevated-bg:#fdebd3;--elevated-fg:#7a3e00;--moderate-bg:#fff2bf;--moderate-fg:#5c4a00;--low-bg:#dcf2e3;--low-fg:#1d5a32;--insufficient_evidence-bg:#e9ebee;--insufficient_evidence-fg:#3f454d}
-@media (prefers-color-scheme:dark){:root{--bg:#121417;--surface:#1b1e23;--text:#e8eaed;--muted:#a9b0b9;--border:#373c44;--focus:#8ab4f8;--high-bg:#4a1712;--high-fg:#ffb4ab;--elevated-bg:#4a2c05;--elevated-fg:#ffc98a;--moderate-bg:#3d3300;--moderate-fg:#f2dc7a;--low-bg:#0f3a21;--low-fg:#9fdcb3;--insufficient_evidence-bg:#2a2e34;--insufficient_evidence-fg:#c4c9d0}}
+:root{color-scheme:light dark;--bg:#ffffff;--surface:#f6f7f9;--text:#1a1c1e;--muted:#4e5560;--border:#d3d7dd;--accent:#5b3fd6;--focus:#5b3fd6;--high-bg:#fde2e1;--high-fg:#8a1c13;--elevated-bg:#fdebd3;--elevated-fg:#7a3e00;--moderate-bg:#fff2bf;--moderate-fg:#5c4a00;--low-bg:#dcf2e3;--low-fg:#1d5a32;--insufficient_evidence-bg:#e9ebee;--insufficient_evidence-fg:#3f454d}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--surface:#1b1e23;--text:#e8eaed;--muted:#a9b0b9;--border:#373c44;--accent:#b4a6ff;--focus:#b4a6ff;--high-bg:#4a1712;--high-fg:#ffb4ab;--elevated-bg:#4a2c05;--elevated-fg:#ffc98a;--moderate-bg:#3d3300;--moderate-fg:#f2dc7a;--low-bg:#0f3a21;--low-fg:#9fdcb3;--insufficient_evidence-bg:#2a2e34;--insufficient_evidence-fg:#c4c9d0}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 header,main,footer{max-width:1200px;margin:0 auto;padding:0 16px}
 header{padding-top:24px}
-h1{font-size:1.6rem;margin:0}
+h1{font-size:1.6rem;margin:0;font-weight:700;letter-spacing:-0.02em}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{flex:none;color:var(--text)}
+.mark .dot{fill:var(--accent)}
+.h1-suffix{font-weight:400;color:var(--muted)}
 h2{font-size:1.2rem;margin:32px 0 12px}
 .tagline{color:var(--muted);margin:4px 0 16px}
 .meta{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0}
@@ -54,7 +58,10 @@ footer{color:var(--muted);padding-top:24px;padding-bottom:32px}
 <body>
 <a class="skip" href="#files">Skip to files</a>
 <header>
-<h1>Blindspot report</h1>
+<div class="brand">
+<svg class="mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false"><path d="M53.97 33.15A22 22 0 1 1 38.43 10.96" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle class="dot" cx="50.02" cy="19.38" r="6"/></svg>
+<h1>blindspot <span class="h1-suffix">report</span></h1>
+</div>
 <p class="tagline">Know the code.</p>
 <dl class="meta">
 <dt>Commit</dt><dd><code>4a427011ad7b4ab98bb5f02ecaa5375fba5addca</code></dd>

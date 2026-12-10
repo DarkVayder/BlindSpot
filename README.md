@@ -1,6 +1,11 @@
-# Blindspot
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
+    <img src="brand/logo.svg" alt="Blindspot" width="300">
+  </picture>
+</p>
 
-**Know the code.**
+<p align="center"><strong>Know the code.</strong></p>
 
 Blindspot maps every file in a git repository by the things that make code hard to understand and change: complexity, recent change pressure, how concentrated or stale the knowledge of it is, explicit AI provenance and how much of the codebase depends on it. It combines them into an _attention index_ for sorting files to review. Every value comes with the evidence behind it, a confidence level, and a list of what it could not observe. It describes files, never developers.
 
@@ -28,7 +33,7 @@ node packages/cli/dist/bin.js analyze /path/to/your/repo --json blindspot.json -
 
 Open `blindspot.html` in a browser. It is a single self-contained file that makes no network requests. For an example, see the [sample report for sindresorhus/ky](docs/samples/README.md).
 
-Once the package is published, `npx <package-name> analyze .` will do the same without cloning.
+Once the package is published, `npx @darkvayder/blindspot analyze .` will do the same without cloning.
 
 ### In CI
 
@@ -73,7 +78,7 @@ Blindspot runs entirely on your machine. It makes no network requests, collects 
 - [Scoring model](docs/scoring-model.md), [research report](docs/research-report.md) and [research protocol](docs/research-protocol.md)
 - [Architecture](docs/architecture.md) and [threat model](docs/threat-model.md)
 - [Decision records](docs/decisions/README.md), [stage plan](docs/stage-plan.md) and [blockers](docs/blockers.md)
-- [Changelog](CHANGELOG.md), [contributing](CONTRIBUTING.md) and [security policy](SECURITY.md)
+- [Changelog](CHANGELOG.md), [contributing](CONTRIBUTING.md), [security policy](SECURITY.md) and [brand guidelines](docs/brand.md)
 
 ## Development
 

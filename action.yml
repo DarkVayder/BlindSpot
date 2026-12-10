@@ -2,8 +2,8 @@ name: Blindspot
 description: Map the complexity, change pressure and knowledge concentration of every file, and compare pull requests with their base. Runs locally on the runner.
 author: Rabiu Muhammad
 branding:
-  icon: eye
-  color: blue
+  icon: eye-off
+  color: purple
 
 inputs:
   path:

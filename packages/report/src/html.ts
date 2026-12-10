@@ -16,7 +16,8 @@ export const THEME = {
     text: "#1a1c1e",
     muted: "#4e5560",
     border: "#d3d7dd",
-    focus: "#0b57d0",
+    accent: "#5b3fd6",
+    focus: "#5b3fd6",
     "high-bg": "#fde2e1",
     "high-fg": "#8a1c13",
     "elevated-bg": "#fdebd3",
@@ -34,7 +35,8 @@ export const THEME = {
     text: "#e8eaed",
     muted: "#a9b0b9",
     border: "#373c44",
-    focus: "#8ab4f8",
+    accent: "#b4a6ff",
+    focus: "#b4a6ff",
     "high-bg": "#4a1712",
     "high-fg": "#ffb4ab",
     "elevated-bg": "#4a2c05",
@@ -62,7 +64,11 @@ const STYLE = `
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 header,main,footer{max-width:1200px;margin:0 auto;padding:0 16px}
 header{padding-top:24px}
-h1{font-size:1.6rem;margin:0}
+h1{font-size:1.6rem;margin:0;font-weight:700;letter-spacing:-0.02em}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{flex:none;color:var(--text)}
+.mark .dot{fill:var(--accent)}
+.h1-suffix{font-weight:400;color:var(--muted)}
 h2{font-size:1.2rem;margin:32px 0 12px}
 .tagline{color:var(--muted);margin:4px 0 16px}
 .meta{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0}
@@ -140,6 +146,13 @@ const SCRIPT = `
 
 const hash = (text: string) => `'sha256-${createHash("sha256").update(text).digest("base64")}'`;
 
+// The brand mark (brand/mark.svg): a ring broken at two o'clock, with the accent dot in
+// the gap. Inline SVG needs no image source, so the CSP keeps img-src 'none'.
+const MARK_SVG =
+  '<svg class="mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false">' +
+  '<path d="M53.97 33.15A22 22 0 1 1 38.43 10.96" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>' +
+  '<circle class="dot" cx="50.02" cy="19.38" r="6"/></svg>';
+
 export const REPORT_CSP = [
   "default-src 'none'",
   `style-src ${hash(STYLE)}`,
@@ -169,7 +182,10 @@ export function renderHtml(result: AnalysisResult, options: HtmlOptions = {}): s
 <body>
 <a class="skip" href="#files">Skip to files</a>
 <header>
-<h1>Blindspot report</h1>
+<div class="brand">
+${MARK_SVG}
+<h1>blindspot <span class="h1-suffix">report</span></h1>
+</div>
 <p class="tagline">Know the code.</p>
 <dl class="meta">
 <dt>Commit</dt><dd><code>${e(result.repository.headCommit ?? "none (no commits)")}</code></dd>

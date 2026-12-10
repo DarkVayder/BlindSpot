@@ -57,7 +57,7 @@ describe("repository hygiene", () => {
 
 // ADR 0008: the score is a descriptive attention index. Stage 2 found no predictive signal
 // beyond file size and churn, so no product copy may claim one. Research docs are exempt
-// because they report the study itself.
+// because they report the study itself, and docs/brand.md quotes the banned wording as examples.
 const PRODUCT_DOCS = [
   "README.md",
   "docs/cli.md",

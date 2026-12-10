@@ -65,6 +65,14 @@ const manifest = {
     "Map the complexity, change pressure and knowledge concentration of every file in a git repository. Runs locally.",
   keywords: ["git", "code-health", "complexity", "hotspots", "bus-factor", "cli"],
   license: "MIT",
+  // npm provenance requires repository.url to match the GitHub repository that publishes.
+  repository: {
+    type: "git",
+    url: "git+https://github.com/DarkVayder/BlindSpot.git",
+    directory: "packages/cli",
+  },
+  homepage: "https://github.com/DarkVayder/BlindSpot#readme",
+  bugs: { url: "https://github.com/DarkVayder/BlindSpot/issues" },
   type: "module",
   bin: { blindspot: "dist/bin.js" },
   files: ["dist", "THIRD_PARTY_NOTICES.md", "CHANGELOG.md"],

@@ -158,6 +158,8 @@ describe("theme contrast", () => {
       ["muted", "bg"],
       ["muted", "surface"],
       ["text", "surface"],
+      ["accent", "bg"],
+      ["accent", "surface"],
       ...BAND_ORDER.map((b): [string, string] => [`${b}-fg`, `${b}-bg`]),
     ];
     for (const [fg, bg] of pairs) {
