@@ -33,7 +33,7 @@ node packages/cli/dist/bin.js analyze /path/to/your/repo --json blindspot.json -
 
 Open `blindspot.html` in a browser. It is a single self-contained file that makes no network requests. For an example, see the [sample report for sindresorhus/ky](docs/samples/README.md).
 
-Once the package is published, `npx @darkvayder/blindspot analyze .` will do the same without cloning.
+Once the package is published, `npx @blindspotcli/blindspot analyze .` will do the same without cloning.
 
 ### In CI
 
